@@ -1,0 +1,25 @@
+.reveal {
+  display: block;
+}
+
+.reveal-word {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+/* Word gap lives outside the clipping box so it is never masked. */
+.reveal-word:not(:last-child) {
+  margin-right: 0.26em;
+}
+
+.reveal-word__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.reveal-word__inner.is-accent {
+  color: var(--copper);
+}

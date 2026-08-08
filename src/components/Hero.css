@@ -1,0 +1,462 @@
+.hero {
+  --hero-scroll: 560vh;
+  position: relative;
+  height: var(--hero-scroll);
+  background: var(--obsidian-deep);
+}
+
+.hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------- film layer */
+.hero__film {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  transform-origin: 50% 52%;
+}
+
+.hero__grade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(5, 5, 6, 0.8) 0%, rgba(5, 5, 6, 0.32) 44%, rgba(5, 5, 6, 0) 72%),
+    linear-gradient(to top, rgba(5, 5, 6, 0.88) 0%, rgba(5, 5, 6, 0.12) 36%, rgba(5, 5, 6, 0.3) 100%);
+}
+
+/* a soft copper bloom that pulses across scene changes */
+.hero__flare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 45% at 62% 48%,
+    rgba(192, 113, 74, 0.34),
+    rgba(192, 113, 74, 0) 70%
+  );
+  mix-blend-mode: screen;
+}
+
+/* pulls the frame into the section below at the end of the story */
+.hero__closer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(8, 9, 10, 0) 40%, var(--obsidian) 100%);
+}
+
+/* --------------------------------------------------------------- overlays */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  padding-block: calc(var(--nav-h) + 2vh) 16vh;
+  pointer-events: none;
+}
+
+.hero__overlay > * {
+  grid-area: 1 / 1;
+}
+
+.hero__overlay a,
+.hero__overlay button {
+  pointer-events: auto;
+}
+
+.hero-copy {
+  align-self: center;
+  max-width: min(660px, 58vw);
+  display: grid;
+  gap: 1.4rem;
+}
+
+/* Sized against viewport height as well as width so the opening frame always
+   fits above the fold on laptops. */
+.hero-copy__title {
+  font-size: clamp(2.1rem, min(4.4vw, 7.2vh), 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  max-width: 13ch;
+}
+
+.hero-copy__support {
+  max-width: 46ch;
+  color: var(--ivory-dim);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.hero-copy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+}
+
+/* scene two labels */
+.hero-labels {
+  align-self: center;
+  justify-self: end;
+  width: min(390px, 42vw);
+  display: grid;
+  gap: 1.1rem;
+}
+
+.hero-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--copper);
+  background: rgba(8, 9, 10, 0.62);
+  backdrop-filter: blur(10px);
+}
+
+.hero-label__mark {
+  margin-top: 0.42em;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--forest-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(74, 151, 112, 0.18);
+}
+
+.hero-label__text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.hero-label__text strong {
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero-label__text span {
+  font-size: var(--step--2);
+  color: var(--stone);
+  letter-spacing: 0.02em;
+}
+
+/* scene three and four captions */
+.hero-caption {
+  align-self: end;
+  max-width: 40ch;
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.35;
+  color: var(--ivory);
+  padding-bottom: 6vh;
+}
+
+.hero-caption--low {
+  max-width: 44ch;
+}
+
+/* scene five */
+.hero-closing {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.hero-closing__line {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  max-width: 16ch;
+}
+
+/* ------------------------------------------------------------------- rail */
+.hero-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(84px, 11vh, 132px);
+  z-index: 7;
+  padding-inline: var(--gutter);
+  max-width: var(--shell);
+  margin-inline: auto;
+}
+
+.hero-rail__track {
+  position: relative;
+  height: 1px;
+  background: rgba(242, 237, 228, 0.16);
+  margin-bottom: 0.9rem;
+}
+
+.hero-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--copper);
+  transform-origin: left center;
+  box-shadow: 0 0 12px rgba(192, 113, 74, 0.5);
+}
+
+.hero-rail__steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  font-size: var(--step--2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.hero-rail__step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-rail__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--copper);
+  flex: none;
+}
+
+/* ----------------------------------------------------------------- chrome */
+.hero__chrome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(20px, 3.5vh, 34px);
+  z-index: 8;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero__marker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.hero__marker-sep {
+  width: 28px;
+  height: 1px;
+  background: var(--hairline-strong);
+}
+
+.hero__hint {
+  position: absolute;
+  right: var(--gutter);
+  top: 52%;
+  z-index: 8;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  font-size: var(--step--2);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--stone);
+  writing-mode: vertical-rl;
+}
+
+.hero__hint i {
+  display: block;
+  width: 1px;
+  height: 54px;
+  background: linear-gradient(to bottom, var(--copper), transparent);
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 1024px) {
+  .hero {
+    --hero-scroll: 520vh;
+  }
+
+  .hero-copy {
+    max-width: min(660px, 76vw);
+  }
+
+  .hero-labels {
+    width: min(340px, 46vw);
+  }
+
+  .hero__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    --hero-scroll: 460vh;
+  }
+
+  .hero__grade {
+    background:
+      linear-gradient(to top, rgba(5, 5, 6, 0.94) 0%, rgba(5, 5, 6, 0.3) 46%, rgba(5, 5, 6, 0.5) 100%);
+  }
+
+  .hero__overlay {
+    align-content: end;
+    padding-block: var(--nav-h) 30vh;
+  }
+
+  .hero-copy {
+    max-width: none;
+    align-self: end;
+  }
+
+  .hero-copy__title {
+    max-width: 12ch;
+  }
+
+  .hero-copy__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-labels {
+    width: 100%;
+    justify-self: stretch;
+    align-self: end;
+    gap: 0.7rem;
+  }
+
+  .hero-label {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .hero-label__text span {
+    display: none;
+  }
+
+  .hero-caption {
+    align-self: end;
+    padding-bottom: 2vh;
+    font-size: var(--step-1);
+  }
+
+  .hero-closing {
+    align-self: end;
+    justify-self: stretch;
+  }
+
+  .hero-rail {
+    bottom: clamp(70px, 10vh, 96px);
+  }
+
+  .hero-rail__steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__chrome {
+    gap: 0.6rem;
+  }
+
+  .hero__marker span:last-child {
+    display: none;
+  }
+
+  .hero__marker-sep {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------- reduced motion story */
+.hero--static {
+  height: auto;
+  padding-block: calc(var(--nav-h) + 4rem) var(--section-y);
+  display: grid;
+  gap: clamp(3rem, 7vw, 6rem);
+}
+
+.hero-static__intro {
+  display: grid;
+  gap: 1.5rem;
+  max-width: var(--shell);
+}
+
+.hero-static__intro .hero-copy__title {
+  font-size: var(--step-4);
+  max-width: 18ch;
+}
+
+.hero-static__frames {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.hero-static__frame {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-static__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.hero-static__frame figcaption {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--stone);
+  font-size: var(--step--1);
+}
+
+.hero-static__where {
+  color: var(--ivory-dim);
+  font-size: var(--step-0);
+}
+
+.hero-static__close {
+  display: grid;
+  gap: 1.6rem;
+  justify-items: start;
+}
+
+.hero-static__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  color: var(--copper);
+  font-size: var(--step--2);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

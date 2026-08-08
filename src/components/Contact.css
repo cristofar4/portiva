@@ -1,0 +1,130 @@
+.contact {
+  background: var(--charcoal);
+  border-top: 1px solid var(--hairline);
+}
+
+.contact__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+
+.contact__card {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  padding: clamp(1.35rem, 2.5vw, 1.9rem);
+  background: var(--obsidian);
+}
+
+.contact__card h3 {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--copper);
+  font-weight: 500;
+}
+
+.contact__card > a:not(.btn) {
+  font-size: var(--step-1);
+  color: var(--ivory);
+  border-bottom: 1px solid transparent;
+  justify-self: start;
+  transition: border-color var(--dur) var(--ease-out);
+  overflow-wrap: anywhere;
+}
+
+.contact__card > a:not(.btn):hover,
+.contact__card > a:not(.btn):focus-visible {
+  border-bottom-color: var(--copper);
+}
+
+.contact__card p {
+  font-size: var(--step--1);
+  color: var(--stone);
+  line-height: 1.55;
+}
+
+.contact__secondary {
+  font-size: var(--step--1) !important;
+  color: var(--stone) !important;
+}
+
+.contact__office {
+  color: var(--ivory) !important;
+  font-size: var(--step-0) !important;
+}
+
+.contact__card address {
+  font-style: normal;
+  display: grid;
+  gap: 0.15rem;
+  font-size: var(--step--1);
+  color: var(--ivory-dim);
+}
+
+.contact__note {
+  font-size: var(--step--2) !important;
+  color: var(--stone-dim) !important;
+}
+
+.contact__hours {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.contact__hours li {
+  display: grid;
+  gap: 0.1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: var(--step--1);
+}
+
+.contact__hours li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.contact__hours span:first-child {
+  color: var(--stone-dim);
+  font-size: var(--step--2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contact__hours span:last-child {
+  color: var(--ivory-dim);
+}
+
+.contact__whatsapp {
+  justify-self: start;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 1000px) {
+  .contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__whatsapp {
+    width: 100%;
+  }
+}

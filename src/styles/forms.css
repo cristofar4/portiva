@@ -1,0 +1,108 @@
+/* Shared form controls: used by the route selector and the quote estimator. */
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field__label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.field__label .field__optional {
+  color: var(--stone-dim);
+  letter-spacing: 0.12em;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  background: var(--charcoal);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  color: var(--ivory);
+  font-size: var(--step-0);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+  appearance: none;
+}
+
+.field textarea {
+  min-height: 128px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--stone) 50%),
+    linear-gradient(135deg, var(--stone) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(50% + 1px),
+    calc(100% - 14px) calc(50% + 1px);
+  background-size:
+    6px 6px,
+    6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.75rem;
+  cursor: pointer;
+}
+
+.field select option {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--stone-dim);
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--hairline-strong);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--copper);
+  outline: 1px solid var(--copper);
+  outline-offset: 0;
+}
+
+.field--invalid input,
+.field--invalid select,
+.field--invalid textarea {
+  border-color: #b4553f;
+  background: rgba(180, 85, 63, 0.06);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--step--2);
+  color: #e08a72;
+}
+
+.field__error::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.field__hint {
+  font-size: var(--step--2);
+  color: var(--stone-dim);
+}

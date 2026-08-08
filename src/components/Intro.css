@@ -1,0 +1,47 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: var(--obsidian-deep);
+  will-change: transform;
+}
+
+.intro__body {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.intro__mask {
+  display: block;
+  overflow: hidden;
+}
+
+.intro__word {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 8vw, 5rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.intro__rule {
+  display: block;
+  width: min(280px, 60vw);
+  height: 1px;
+  background: var(--copper);
+  transform-origin: center;
+}
+
+.intro__meta {
+  font-size: var(--step--2);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--stone);
+}

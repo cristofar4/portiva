@@ -1,0 +1,227 @@
+.quote {
+  background: var(--obsidian);
+  border-top: 1px solid var(--hairline);
+}
+
+.quote__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* form ------------------------------------------------------------------- */
+.quote__form {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.quote__group {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  padding: 1.5rem 0 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.quote__group legend {
+  padding: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.quote__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.quote__group:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.quote__field--wide {
+  grid-column: 1 / -1;
+}
+
+.quote__reference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--copper);
+  background: rgba(192, 113, 74, 0.08);
+  font-size: var(--step--1);
+  color: var(--ivory-dim);
+}
+
+.quote__reference strong {
+  color: var(--ivory);
+}
+
+.quote__reference-clear {
+  margin-left: auto;
+  font-size: var(--step--2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.quote__reference-clear:hover {
+  color: var(--ivory);
+}
+
+.quote__honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.quote__submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.quote__privacy {
+  font-size: var(--step--2);
+  color: var(--stone-dim);
+  max-width: 34ch;
+}
+
+.quote__status {
+  min-height: 1.4em;
+  font-size: var(--step--1);
+  color: var(--stone);
+}
+
+.quote__status--sent {
+  color: var(--forest-bright);
+}
+
+.quote__status--error {
+  color: #e08a72;
+}
+
+/* estimate panel --------------------------------------------------------- */
+.quote__aside {
+  position: sticky;
+  top: calc(var(--nav-h) + 4vh);
+}
+
+.quote__estimate {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.35rem, 2.5vw, 1.9rem);
+  border: 1px solid var(--hairline);
+  background: var(--charcoal);
+}
+
+.quote__estimate h3 {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone);
+  font-weight: 500;
+}
+
+.quote__range {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.quote__range span {
+  font-size: var(--step-0);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--stone);
+}
+
+.quote__range-note {
+  font-size: var(--step--2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone-dim);
+}
+
+.quote__transit {
+  font-size: var(--step--1);
+  color: var(--forest-bright);
+  padding-bottom: 0.5rem;
+}
+
+.quote__lines {
+  display: grid;
+  gap: 0.7rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.quote__lines > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.quote__lines dt {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone-dim);
+}
+
+.quote__lines dd {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ivory-dim);
+}
+
+.quote__empty {
+  color: var(--stone);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.quote__disclaimer {
+  font-size: var(--step--2);
+  color: var(--stone-dim);
+  line-height: 1.6;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+@media (max-width: 1000px) {
+  .quote__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .quote__aside {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .quote__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .quote__submit .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,51 @@
+.scene-video {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--obsidian-deep);
+}
+
+.scene-video__still,
+.scene-video__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-video__still {
+  z-index: 1;
+  transform: scale(1.04);
+  transform-origin: 50% 55%;
+}
+
+.scene-video__film {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+/* The film only takes over once it genuinely has frames to show. */
+.scene-video[data-state='ready'] .scene-video__film {
+  opacity: 1;
+}
+
+/* Without footage the still carries the scene with a slow drift. */
+.scene-video[data-state='unavailable'][data-active='true'] .scene-video__still {
+  animation: scene-drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes scene-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.6%, -1%, 0);
+  }
+}
+
+.scene-video--contain .scene-video__still,
+.scene-video--contain .scene-video__film {
+  object-fit: cover;
+}

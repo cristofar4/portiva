@@ -1,0 +1,219 @@
+.routes {
+  background: var(--charcoal);
+  border-top: 1px solid var(--hairline);
+}
+
+.routes__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* diagram ---------------------------------------------------------------- */
+.routes__map {
+  position: relative;
+  border: 1px solid var(--hairline);
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(192, 113, 74, 0.08), rgba(0, 0, 0, 0) 60%),
+    var(--obsidian);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  overflow: hidden;
+}
+
+.routes__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.routes__grid line {
+  stroke: rgba(242, 237, 228, 0.06);
+  stroke-width: 1;
+}
+
+.routes__equator {
+  stroke: rgba(242, 237, 228, 0.13) !important;
+  stroke-dasharray: 3 7;
+}
+
+.routes__lane {
+  stroke: url(#laneGradient);
+  stroke-width: 1.6;
+  opacity: 0.55;
+  transition:
+    opacity 500ms var(--ease-out),
+    stroke-width 500ms var(--ease-out);
+}
+
+.routes__lane.is-hovered {
+  opacity: 1;
+  stroke-width: 2.6;
+}
+
+.routes__lane--live {
+  stroke: var(--ivory);
+  stroke-width: 2;
+  opacity: 0.95;
+  stroke-dasharray: 5 6;
+  animation: lane-flow 2.4s linear infinite;
+}
+
+@keyframes lane-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.routes__node circle {
+  fill: var(--copper);
+  transition:
+    fill 400ms var(--ease-out),
+    r 400ms var(--ease-out);
+}
+
+.routes__node text {
+  fill: var(--stone);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.routes__node.is-selected circle {
+  fill: var(--ivory);
+}
+
+.routes__node.is-selected text {
+  fill: var(--ivory);
+}
+
+.routes__disclaimer {
+  margin-top: 0.75rem;
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone-dim);
+}
+
+/* panel ------------------------------------------------------------------ */
+.routes__panel {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.routes__selector {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--hairline);
+  background: var(--obsidian);
+}
+
+.routes__selector h3 {
+  font-size: var(--step-1);
+  letter-spacing: -0.01em;
+}
+
+.routes__result {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.routes__result-lane {
+  font-size: var(--step--1);
+  color: var(--stone);
+}
+
+.routes__result-range {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.routes__result-range strong {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+}
+
+.routes__result-range span {
+  font-size: var(--step--2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone-dim);
+}
+
+.routes__result-meta {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.routes__result-meta dt {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone-dim);
+}
+
+.routes__result-meta dd {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ivory-dim);
+}
+
+.routes__result-note {
+  font-size: var(--step--2);
+  color: var(--stone);
+  line-height: 1.6;
+}
+
+.routes__list {
+  display: grid;
+  border-top: 1px solid var(--hairline);
+}
+
+.routes__lane-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--hairline);
+  transition: color 400ms var(--ease-out);
+}
+
+.routes__lane-row:hover {
+  color: var(--copper-bright);
+}
+
+.routes__lane-name {
+  font-size: var(--step--1);
+  color: inherit;
+}
+
+.routes__lane-days {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  color: var(--stone-dim);
+}
+
+@media (max-width: 1000px) {
+  .routes__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .routes__node text {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 560px) {
+  .routes__node text {
+    font-size: 19px;
+  }
+}
