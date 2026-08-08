@@ -56,7 +56,7 @@
   gap: 0.75rem;
   padding: 0.9rem 1.1rem;
   border: 1px solid var(--copper);
-  background: rgba(192, 113, 74, 0.08);
+  background: rgba(184, 122, 82, 0.08);
   font-size: var(--step--1);
   color: var(--ivory-dim);
 }
@@ -139,8 +139,8 @@
 .quote__range {
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3vw, 2.4rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.01em;
   line-height: 1.05;
   color: var(--ivory);
   font-variant-numeric: tabular-nums;

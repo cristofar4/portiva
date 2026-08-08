@@ -12,13 +12,25 @@ public/media/poster/    the still frame behind each film
 public/media/image/     photography for the process, service and vehicle cards
 ```
 
+## The fast route
+
+```bash
+PEXELS_API_KEY=your_key npm run fetch:media
+```
+
+That fetches a real, licensed, watermark free file for every entry below,
+names it correctly, cuts the portrait crops and posters where ffmpeg is
+available, and switches the films on. Read the rest of this document when you
+want to art direct each shot yourself, or brief a crew to film them.
+
 ## Before you start
 
 1. Licence everything properly. Buy from a stock library that allows web use,
    or shoot it yourself. Never use footage with a watermark.
 2. No text, logos or number plates that identify a third party company.
-3. Grade towards the site palette: deep blacks, warm ivory highlights, a copper
-   or amber key light. Avoid cool blue or green casts.
+3. Grade towards the site palette: deep neutral blacks, restrained warmth. Blue
+   hour and overcast footage works well, with copper or amber only in the
+   practical lights. Avoid heavily orange graded stock, it fights the page.
 4. Deliver MP4 (H.264, yuv420p) and WebM (VP9) for every film. Browsers pick
    whichever they support.
 5. Keep each hero film under 6 MB. Two pass encode, 24 or 25 frames per second,

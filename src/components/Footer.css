@@ -11,7 +11,7 @@
   inset: 0;
   pointer-events: none;
   opacity: 0.5;
-  background: radial-gradient(120% 80% at 70% 100%, rgba(192, 113, 74, 0.12), transparent 62%);
+  background: radial-gradient(120% 80% at 70% 100%, rgba(184, 122, 82, 0.12), transparent 62%);
 }
 
 .footer__waterline {
@@ -23,8 +23,8 @@
   background: linear-gradient(
     to right,
     transparent,
-    rgba(242, 237, 228, 0.14) 30%,
-    rgba(242, 237, 228, 0.14) 70%,
+    rgba(241, 236, 227, 0.14) 30%,
+    rgba(241, 236, 227, 0.14) 70%,
     transparent
   );
 }
@@ -37,8 +37,8 @@
   border-radius: 50%;
   background: var(--copper-bright);
   box-shadow:
-    0 0 8px rgba(217, 138, 95, 0.8),
-    0 0 26px rgba(217, 138, 95, 0.35);
+    0 0 8px rgba(210, 154, 115, 0.8),
+    0 0 26px rgba(210, 154, 115, 0.35);
   will-change: transform;
 }
 
@@ -55,8 +55,8 @@
 .footer__wordmark {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: var(--weight-display);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ivory);
   margin-bottom: 1rem;

@@ -71,8 +71,9 @@
 }
 
 .testimonial__name {
+  font-family: var(--font-sans);
   font-size: var(--step-0);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   display: flex;
   align-items: baseline;
   gap: 0.6rem;

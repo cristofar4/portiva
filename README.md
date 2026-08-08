@@ -30,6 +30,7 @@ same process, so the form is fully testable straight away.
 | `npm run build` | Type checks the project, then builds to `dist`. |
 | `npm run preview` | Serves the production build, quote endpoint included. |
 | `npm run typecheck` | Type checking on its own. |
+| `npm run fetch:media` | Downloads real licensed footage and photography. See below. |
 | `npm run media` | Regenerates the placeholder stills described in ASSET_GUIDE.md. |
 
 ## Changing the brand and the content
@@ -57,14 +58,38 @@ footer, the contact section and the page title.
 
 ## Media
 
-The films are not committed to the repository because of their size.
-`ASSET_GUIDE.md` lists every shot required, with duration, camera angle,
-subject, lighting, resolution and file name.
+### Getting real footage and photography in one command
 
-Until the footage arrives, each scene runs on its poster still with a slow
-drift. Nothing looks broken, and no request is made for a file that is not
-there. Once the films are in `public/media/video`, open
-`src/config/site.config.ts` and set `features.videoFootageReady` to `true`.
+```bash
+PEXELS_API_KEY=your_key npm run fetch:media
+```
+
+Get a free key at https://www.pexels.com/api/. Everything on Pexels is free
+for commercial use, carries no watermark, and needs no attribution, although
+the script records the credits anyway in `public/media/CREDITS.md`.
+
+The script searches for each shot the site needs, downloads the best match,
+saves it under the exact file name the code expects, and repoints the image
+paths in the data files. If `ffmpeg` is on your PATH it also cuts the portrait
+crops for handsets and grabs a poster frame from every film. When all six
+films are present it switches `features.videoFootageReady` on for you.
+
+Useful flags: `--dry-run` to see what it would fetch, `--photos` or `--videos`
+to do one kind only, `--force` to replace files already on disk.
+
+Swap any individual result for something better by dropping your own file over
+the top, keeping the name. Nothing in the code has to change.
+
+### If you would rather choose every shot yourself
+
+`ASSET_GUIDE.md` lists every film and photograph with duration, camera angle,
+subject, lighting, resolution and file name, plus the ffmpeg commands to
+encode them. Drop the files into `public/media` and set
+`features.videoFootageReady` to `true` in `src/config/site.config.ts`.
+
+Until real footage arrives, each scene runs on a generated poster still with a
+slow drift. Nothing looks broken, and no request is made for a file that is
+not there.
 
 Films play muted, which every browser requires for autoplay. A control in the
 lower corner lets the visitor bring the terminal ambience in when they choose.
@@ -104,6 +129,20 @@ Netlify functions expect, plus a `nodeHandler` export for platforms that pass
 `req` and `res`. Both call the same code that runs in development. Set the
 three environment variables in your hosting dashboard.
 
+## Typography and colour
+
+Two self hosted typefaces, both under the SIL Open Font License, with no
+request to any font CDN at runtime:
+
+- **Instrument Serif** for display: headlines, large figures, pull quotes.
+  Single weight, 400. Nothing on the page is set heavier than 500.
+- **Inter** for interface and body copy, used between 350 and 500.
+
+The palette is a neutral obsidian base with a single warm accent, so the
+copper is the only warmth on the page and reads as deliberate rather than as
+a tint over everything. All of it lives in `src/styles/tokens.css`: change a
+token there and it applies site wide.
+
 ## Accessibility and motion
 
 - Semantic landmarks, a skip link, labelled form controls and visible focus
@@ -127,7 +166,9 @@ src/shared/quote.ts       validation and estimate logic, browser and server
 src/lib/                  motion, smooth scroll, sound and quote providers
 src/components/           sections
 src/components/ui/        buttons, reveals, counters, film layer
-scripts/                  placeholder media generator
+scripts/fetch-media.mjs   downloads real licensed footage and photography
+scripts/generate_*.py     generates the stand in stills
+public/fonts/             self hosted webfonts
 ```
 
 ## Licence

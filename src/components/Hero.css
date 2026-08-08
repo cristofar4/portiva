@@ -46,8 +46,8 @@
   pointer-events: none;
   background: radial-gradient(
     60% 45% at 62% 48%,
-    rgba(192, 113, 74, 0.34),
-    rgba(192, 113, 74, 0) 70%
+    rgba(184, 122, 82, 0.34),
+    rgba(184, 122, 82, 0) 70%
   );
   mix-blend-mode: screen;
 }
@@ -93,7 +93,7 @@
 .hero-copy__title {
   font-size: clamp(2.1rem, min(4.4vw, 7.2vh), 4.4rem);
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.005em;
   max-width: 13ch;
 }
 
@@ -138,7 +138,7 @@
   flex: none;
   background: var(--forest-bright);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(74, 151, 112, 0.18);
+  box-shadow: 0 0 0 4px rgba(95, 163, 132, 0.18);
 }
 
 .hero-label__text {
@@ -147,8 +147,9 @@
 }
 
 .hero-label__text strong {
+  font-family: var(--font-sans);
   font-size: var(--step-0);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.01em;
 }
 
@@ -186,8 +187,8 @@
 .hero-closing__line {
   font-family: var(--font-display);
   font-size: var(--step-4);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.005em;
   line-height: 1.05;
   max-width: 16ch;
 }
@@ -207,7 +208,7 @@
 .hero-rail__track {
   position: relative;
   height: 1px;
-  background: rgba(242, 237, 228, 0.16);
+  background: rgba(241, 236, 227, 0.16);
   margin-bottom: 0.9rem;
 }
 
@@ -216,7 +217,7 @@
   inset: 0;
   background: var(--copper);
   transform-origin: left center;
-  box-shadow: 0 0 12px rgba(192, 113, 74, 0.5);
+  box-shadow: 0 0 12px rgba(184, 122, 82, 0.5);
 }
 
 .hero-rail__steps {

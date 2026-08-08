@@ -4,12 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "media": "python3 scripts/generate_placeholder_media.py"
+    "media": "python3 scripts/generate_placeholder_media.py",
+    "fetch:media": "node scripts/fetch-media.mjs"
   },
   "repository": {
     "type": "git",

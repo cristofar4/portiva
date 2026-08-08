@@ -59,7 +59,7 @@
 .delivery__intro {
   font-size: clamp(2rem, min(4vw, 6.6vh), 3.9rem);
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.005em;
   max-width: 13ch;
 }
 
@@ -104,8 +104,9 @@
 }
 
 .delivery__beat strong {
+  font-family: var(--font-sans);
   font-size: var(--step-0);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .delivery__beat em {
@@ -136,7 +137,7 @@
   bottom: clamp(58px, 8vh, 84px);
   z-index: 7;
   height: 1px;
-  background: rgba(242, 237, 228, 0.16);
+  background: rgba(241, 236, 227, 0.16);
 }
 
 .delivery__meter-fill {
@@ -145,7 +146,7 @@
   background: var(--forest-bright);
   transform-origin: left center;
   scale: 0 1;
-  box-shadow: 0 0 10px rgba(74, 151, 112, 0.45);
+  box-shadow: 0 0 10px rgba(95, 163, 132, 0.45);
 }
 
 .delivery__chrome {

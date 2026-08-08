@@ -139,8 +139,8 @@ export function RoutesSection() {
             >
               <defs>
                 <linearGradient id="laneGradient" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#8c4d2f" />
-                  <stop offset="100%" stopColor="#d98a5f" />
+                  <stop offset="0%" stopColor="#7c4c31" />
+                  <stop offset="100%" stopColor="#d29a73" />
                 </linearGradient>
               </defs>
 
