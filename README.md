@@ -122,12 +122,38 @@ into the public bundle.
 The endpoint also rate limits by client address, ignores submissions that fill
 the hidden honeypot field, and caps the request body size.
 
-### Deploying the endpoint
+### How the endpoint is shaped
 
-`api/quote.ts` exports a Web Fetch style handler, which is what Vercel and
-Netlify functions expect, plus a `nodeHandler` export for platforms that pass
-`req` and `res`. Both call the same code that runs in development. Set the
-three environment variables in your hosting dashboard.
+`api/quote.ts` inspects what it is handed. Hosts that call a function as
+`(request, response)` in the classic node style get a node response, and hosts
+that pass a single Web `Request` get a `Response` back. One file, no host
+specific configuration, and the same handler code as the dev server.
+
+The rate limit is held in memory, so on a serverless host it applies per
+running instance rather than globally. It is a courtesy brake on accidental
+double submissions, not a defence against a determined flood. Put a WAF or
+your host's own rate limiting in front if you need that.
+
+## Deploying to Vercel
+
+1. Import the repository at vercel.com. When the framework preset shows
+   **Vite**, that is correct: this is a Vite project. Leave it alone.
+2. Build command `npm run build` and output directory `dist` are already set
+   in `vercel.json`, along with cache headers for the assets, fonts and media.
+3. Add the three environment variables under Settings, Environment Variables:
+   `RESEND_API_KEY`, `QUOTE_TO_EMAIL`, `QUOTE_FROM_EMAIL`. The site deploys and
+   runs perfectly well without them. Only email delivery stays in log mode, and
+   the response tells you so.
+4. Deploy. `api/quote.ts` is picked up automatically as a function at
+   `/api/quote`.
+
+The build prints a warning about `configLoader: 'native'` and imports without
+file extensions. It is cosmetic, it concerns a future Vite default, and the
+extensions are deliberately left off because deployment bundlers reject them.
+The build still succeeds.
+
+Netlify, Cloudflare Pages and Render work the same way: build `npm run build`,
+publish `dist`, and point the platform at `api/quote.ts` as a function.
 
 ## Typography and colour
 

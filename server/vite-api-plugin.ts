@@ -1,6 +1,6 @@
 import type { Plugin, ViteDevServer, PreviewServer } from 'vite';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { handleQuote } from './quote-service.ts';
+import { handleQuote } from './quote-service';
 
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {

@@ -9,8 +9,8 @@
  * the browser build.
  */
 
-import { emptyQuote, summariseQuote, validateQuote, estimateQuote, formatMoney } from '../src/shared/quote.ts';
-import type { QuotePayload } from '../src/shared/quote.ts';
+import { emptyQuote, summariseQuote, validateQuote, estimateQuote, formatMoney } from '../src/shared/quote';
+import type { QuotePayload } from '../src/shared/quote';
 
 export type HandlerResult = {
   status: number;

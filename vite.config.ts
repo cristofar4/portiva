@@ -1,7 +1,7 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { quoteApiPlugin } from './server/vite-api-plugin.ts';
+import { quoteApiPlugin } from './server/vite-api-plugin';
 
 export default defineConfig({
   plugins: [react(), quoteApiPlugin()],

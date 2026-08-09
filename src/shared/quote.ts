@@ -11,9 +11,9 @@ import {
   lanes,
   originPorts,
   shippingMethods,
-} from '../data/routes.ts';
-import { vehicleCategories } from '../data/vehicles.ts';
-import type { VehicleCategory } from '../data/vehicles.ts';
+} from '../data/routes';
+import { vehicleCategories } from '../data/vehicles';
+import type { VehicleCategory } from '../data/vehicles';
 
 export type QuotePayload = {
   fullName: string;
